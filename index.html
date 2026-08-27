@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#0f172a" />
+<title>พี่ไรด์ ติวให้ กฎหมาย</title>
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="logo">⚖️</span><div><b>พี่ไรด์ ติวให้</b><small>กฎหมายอาญา 3 • LAW3101</small></div></div>
+  <nav>
+    <button data-go="home">หน้าแรก</button>
+    <button data-go="questions">โจทย์</button>
+    <button data-go="flashcards">ท่องจำ</button>
+    <button data-go="quiz">แบบทดสอบ</button>
+  </nav>
+</header>
+
+<main>
+<section id="home" class="page active">
+  <div class="hero">
+    <div>
+      <span class="pill">🚀 LAW3101 • ติวเข้มก่อนสอบ</span>
+      <h1>พี่ไรด์ ติวให้<br><em>กฎหมายอาญา 3</em></h1>
+      <p>อ่านโจทย์ → แยกประเด็น → เขียนตอบ → ดูแนวเฉลยและเหตุผล → ท่องจำ → ทำข้อสอบ</p>
+      <div class="actions"><button class="primary" data-go="questions">เริ่มทำโจทย์จริง</button><button class="ghost" data-go="flashcards">ท่องจำด่วน</button></div>
+    </div>
+    <div class="teacher">
+      <div class="teacher-face">👨🏻‍🏫</div>
+      <h2>พี่ไรด์</h2><p>“กฎหมายไม่ใช่ท่องอย่างเดียว ต้องจับประเด็นให้เป็น”</p>
+      <div class="tip">💡 เทคนิค: ทุกข้อให้เริ่มจาก “ใคร ทำอะไร กับใคร เกิดผลอย่างไร และมีเจตนาหรือไม่”</div>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div><b id="doneCount">0</b><span>ข้อที่ทำแล้ว</span></div>
+    <div><b id="quizScore">-</b><span>คะแนนล่าสุด</span></div>
+    <div><b id="minutes">0:00</b><span>เวลาที่เรียน</span></div>
+  </div>
+
+  <section class="card">
+    <h2>📌 ชุดเนื้อหาจากเอกสารที่ส่งมา</h2>
+    <p>เอกสารเป็นข้อสอบข้อเขียน 3 ข้อ เนื้อหาครอบคลุมการวิเคราะห์ข้อเท็จจริงและการวินิจฉัยความรับผิดทางอาญา</p>
+    <div class="grid3">
+      <button class="topic" data-go="q1"><b>ข้อ 1</b><span>การขับรถและการบาดเจ็บ</span></button>
+      <button class="topic" data-go="q2"><b>ข้อ 2</b><span>ความสัมพันธ์ การรบกวน และสิทธิส่วนตัว</span></button>
+      <button class="topic" data-go="q3"><b>ข้อ 3</b><span>รถยนต์ การผ่อนชำระ และการนำรถกลับ</span></button>
+    </div>
+  </section>
+</section>
+
+<section id="questions" class="page">
+  <div class="section-head"><div><span class="eyebrow">โจทย์จากเอกสาร</span><h1>ฝึกตอบข้อเขียน 3 ข้อ</h1><p>อ่านโจทย์ → ลองตอบเองก่อน → เปิดแนวเฉลยทีละขั้น</p></div><button class="primary" onclick="startExam()">⏱️ เริ่มจับเวลา</button></div>
+  <div id="timerBox" class="timer">00:00:00</div>
+  <article class="question" id="q1">
+    <div class="qnum">ข้อ 1</div>
+    <h2>กรณีการขับรถในทางเดินรถแคบและเกิดการบาดเจ็บ</h2>
+    <p class="source">โจทย์สรุปจากเอกสาร: มีการขับรถผ่านทางเดินรถแคบ/ซอยแคบ มีรถอีกคันอยู่ด้านหน้า ผู้ขับขี่เร่งความเร็วและขับเบียดจนเกิดการกระแทกและมีผู้บาดเจ็บ</p>
+    <h3>สิ่งที่ต้องวิเคราะห์</h3>
+    <ul><li>การกระทำของผู้ขับขี่คืออะไร</li><li>ผลที่เกิดกับผู้เสียหายคืออะไร</li><li>เจตนา ประมาท หรือเหตุที่กฎหมายกำหนดไว้ ต้องพิจารณาอย่างไร</li><li>ข้อเท็จจริงใดเป็นตัวเชื่อมระหว่างการกระทำกับผล</li></ul>
+    <textarea data-answer="q1" placeholder="ลองเขียนคำตอบของคุณที่นี่..."></textarea>
+    <div class="row"><button class="save" onclick="saveAnswer('q1')">บันทึกคำตอบ</button><button class="reveal" onclick="toggle('a1')">ดูแนวเฉลยทีละขั้น</button></div>
+    <div id="a1" class="answer hidden"><h3>💡 แนวคิดการตอบ</h3><ol><li><b>ตั้งประเด็น:</b> เริ่มจากแยกว่าเหตุเกิดจากการขับรถและการเร่ง/เบียดรถหรือไม่</li><li><b>แยกองค์ประกอบ:</b> วิเคราะห์การกระทำ ผลคือการบาดเจ็บ และความสัมพันธ์ระหว่างการกระทำกับผล</li><li><b>วิเคราะห์สภาพจิตใจ:</b> ข้อเท็จจริงเรื่องการเร่งความเร็วและการขับเบียดเป็นจุดสำคัญในการพิจารณาเจตนาหรือความประมาท</li><li><b>สรุป:</b> ต้องตอบโดยผูกข้อเท็จจริงเข้ากับองค์ประกอบความผิดที่เรียนในรายวิชา ไม่ควรสรุปเพียงว่า “รถชนจึงผิด” โดยไม่อธิบายเหตุผล</li></ol><p class="warn">หมายเหตุ: แนวนี้เป็นโครงวิเคราะห์เพื่อการเรียนจากข้อเท็จจริงในภาพ ไม่ใช่คำวินิจฉัยทางกฎหมายเฉพาะคดี</p></div>
+  </article>
+
+  <article class="question" id="q2">
+    <div class="qnum">ข้อ 2</div>
+    <h2>กรณีคนรักเก่า การติดต่อรบกวน และความขัดแย้ง</h2>
+    <p class="source">โจทย์สรุปจากเอกสาร: บุคคลสองคนเคยคบกัน ต่อมาฝ่ายหนึ่งไปมีความสัมพันธ์ใหม่ อีกฝ่ายเกิดความไม่พอใจ มีการติดต่อ/รบกวน และมีข้อพิพาทระหว่างบุคคลหลายฝ่าย</p>
+    <h3>สิ่งที่ต้องวิเคราะห์</h3>
+    <ul><li>ใครเป็นผู้กระทำ และกระทำต่อใคร</li><li>การกระทำแต่ละช่วงต้องแยกวิเคราะห์ ไม่เหมารวมเป็นเหตุการณ์เดียว</li><li>การร้องทุกข์/การดำเนินคดีต้องพิจารณาตามข้อเท็จจริงและฐานความผิดที่เกี่ยวข้อง</li></ul>
+    <textarea data-answer="q2" placeholder="ลองตอบโดยแยกเป็นประเด็น..."></textarea>
+    <div class="row"><button class="save" onclick="saveAnswer('q2')">บันทึกคำตอบ</button><button class="reveal" onclick="toggle('a2')">ดูแนวเฉลยทีละขั้น</button></div>
+    <div id="a2" class="answer hidden"><h3>💡 วิธีคิด</h3><ol><li>เรียงลำดับเหตุการณ์ก่อนว่าอะไรเกิดขึ้นก่อน–หลัง</li><li>แยกการกระทำของแต่ละคน ไม่ตอบรวมว่า “ทุกคนมีความผิด”</li><li>จับการกระทำที่มีนัยทางกฎหมาย เช่น การรบกวน การติดต่อซ้ำ การทำให้เกิดความเดือดร้อน หรือการกระทำอื่นตามข้อเท็จจริง</li><li>สรุปเฉพาะฐานที่องค์ประกอบครบ และบอกเหตุผลว่าข้อเท็จจริงส่วนใดสนับสนุนข้อสรุป</li></ol></div>
+  </article>
+
+  <article class="question" id="q3">
+    <div class="qnum">ข้อ 3</div>
+    <h2>กรณีรถยนต์ การผ่อนชำระ และการนำรถกลับ</h2>
+    <p class="source">โจทย์สรุปจากเอกสาร: มีการซื้อรถยนต์เป็นเงินประมาณ 40,000 บาท ชำระเป็นงวด ต่อมาผู้ซื้อผิดนัดชำระ ผู้ขาย/เจ้าของเดิมนำรถที่อยู่ในบริเวณบ้านกลับไปโดยไม่ได้รับความยินยอม จากนั้นมีการแจ้งความว่ามีการลักทรัพย์</p>
+    <h3>ประเด็นสำคัญ</h3>
+    <ul><li>กรรมสิทธิ์หรือสิทธิในรถ ณ เวลานำรถไปอยู่ที่ใคร</li><li>มีสิทธิตามสัญญาให้ยึด/นำรถกลับหรือไม่</li><li>การนำทรัพย์ของตนเองหรือทรัพย์ที่ตนมีสิทธิกลับไป อาจยังต้องพิจารณาวิธีการและข้อเท็จจริงอื่นหรือไม่</li><li>การแจ้งความข้อหาลักทรัพย์จะวิเคราะห์จาก “ทรัพย์ของผู้อื่น” และองค์ประกอบอื่นอย่างไร</li></ul>
+    <textarea data-answer="q3" placeholder="ลองเขียนคำตอบแบบเป็นขั้นตอน..."></textarea>
+    <div class="row"><button class="save" onclick="saveAnswer('q3')">บันทึกคำตอบ</button><button class="reveal" onclick="toggle('a3')">ดูแนวเฉลยทีละขั้น</button></div>
+    <div id="a3" class="answer hidden"><h3>💡 โครงตอบที่ได้คะแนน</h3><ol><li><b>ข้อเท็จจริง:</b> ระบุว่ามีการซื้อขาย/ผ่อนชำระ และมีการผิดนัด</li><li><b>สิทธิในทรัพย์:</b> ตรวจเงื่อนไขสัญญาและสถานะสิทธิในรถก่อน ไม่ควรข้ามขั้นไปสรุปว่าผู้ใดเป็นเจ้าของทันที</li><li><b>การนำรถไป:</b> วิเคราะห์ว่าการนำไปเป็นการเอาทรัพย์ของผู้อื่นหรือไม่ และผู้กระทำมีสิทธิหรืออ้างสิทธิอย่างไร</li><li><b>สรุป:</b> ต้องแยก “ข้อพิพาทตามสัญญา/สิทธิในทรัพย์” ออกจาก “องค์ประกอบความผิดทางอาญา” แล้วจึงวินิจฉัยตามข้อเท็จจริงและบทกฎหมายที่เรียน</li></ol></div>
+  </article>
+</section>
+
+<section id="flashcards" class="page">
+ <div class="section-head"><div><span class="eyebrow">จำให้แม่น</span><h1>Flashcards กฎหมาย</h1><p>กดการ์ดเพื่อพลิกดูคำอธิบาย</p></div></div>
+ <div id="flashGrid" class="flashgrid"></div>
+</section>
+
+<section id="quiz" class="page">
+ <div class="section-head"><div><span class="eyebrow">ทดสอบตัวเอง</span><h1>Mini Quiz</h1><p>10 ข้อ • ระบบตรวจคำตอบและบอกเหตุผล</p></div><button class="primary" onclick="resetQuiz()">เริ่มใหม่</button></div>
+ <div id="quizBox"></div>
+ <div id="quizResult"></div>
+</section>
+</main>
+
+<footer>พี่ไรด์ ติวให้ กฎหมาย • เวอร์ชันสำหรับฝึกทบทวนจากเอกสารที่ส่งมา</footer>
+<script src="app.js"></script>
+</body>
+</html>
